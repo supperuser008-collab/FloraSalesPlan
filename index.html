@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora Technology Qatar - 90-Day Interactive Sales Plan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        qatar: {
+                            navy: '#0B192C',
+                            teal: '#00ADB5',
+                            maroon: '#8A1538',
+                            slate: '#1E293B',
+                            card: '#111827',
+                            lightbg: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .slide-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        input[type=range] {
+            accent-color: #00ADB5;
+        }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white">
+
+    <!-- TOP CONTROL NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 border-b border-slate-800 backdrop-blur-md px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <!-- Brand & Info -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-emerald-400 flex items-center justify-center font-extrabold text-slate-950 text-xl shadow-lg shadow-teal-500/20">
+                    FT
+                </div>
+                <div>
+                    <h1 class="font-bold text-base md:text-lg text-white leading-tight">Flora Technology Qatar</h1>
+                    <p class="text-xs text-teal-400 font-medium flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        90-Day Interactive Sales Execution Plan (ELV & Security)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Global Action Controls -->
+            <div class="flex items-center gap-3 flex-wrap">
+                <!-- Currency Badge -->
+                <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-slate-800/80 border border-slate-700/60 rounded-lg text-xs font-semibold text-slate-300">
+                    <i class="fa-solid fa-coins text-amber-400"></i>
+                    <span>Currency: QAR</span>
+                </div>
+
+                <!-- Mode Toggle -->
+                <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+                    <button id="btn-mode-slides" onclick="switchView('slides')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-teal-500 text-slate-950 shadow-md">
+                        <i class="fa-solid fa-desktop mr-1.5"></i> Slide Deck View
+                    </button>
+                    <button id="btn-mode-dashboard" onclick="switchView('dashboard')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-sliders mr-1.5"></i> Master Calculator
+                    </button>
+                </div>
+
+                <!-- Reset Data Button -->
+                <button onclick="resetToDefaults()" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs transition border border-slate-700" title="Reset All Data">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE CONTAINER -->
+    <main class="max-w-7xl mx-auto w-full flex-grow p-4 md:p-6 lg:p-8">
+
+        <!-- ================================================================= -->
+        <!-- VIEW 1: PRESENTATION SLIDE DECK MODE -->
+        <!-- ================================================================= -->
+        <div id="view-slides" class="space-y-6">
+            
+            <!-- Slide Header Controls -->
+            <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-3 px-5">
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-950/60 border border-teal-800/50 px-2.5 py-1 rounded-md" id="slide-number-badge">
+                        Slide 1 of 7
+                    </span>
+                    <h2 class="text-sm font-semibold text-slate-300 truncate max-w-xs md:max-w-md" id="slide-title-header">
+                        Executive Overview & Targets
+                    </h2>
+                </div>
+
+                <!-- Slide Navigation Buttons -->
+                <div class="flex items-center gap-2">
+                    <button onclick="prevSlide()" class="p-2 bg-slate-800 hover:bg-teal-500 hover:text-slate-950 text-slate-200 rounded-xl transition border border-slate-700 disabled:opacity-30 disabled:pointer-events-none" id="btn-prev-slide">
+                        <i class="fa-solid fa-chevron-left px-1"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="p-2 bg-slate-800 hover:bg-teal-500 hover:text-slate-950 text-slate-200 rounded-xl transition border border-slate-700 disabled:opacity-30 disabled:pointer-events-none" id="btn-next-slide">
+                        <i class="fa-solid fa-chevron-right px-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE SLOT WRAPPER -->
+            <div class="min-h-[580px] relative">
+
+                <!-- SLIDE 1: Executive Overview & Target Metrics -->
+                <div class="slide-card glass-panel rounded-3xl p-6 md:p-8 space-y-6 border border-slate-800 shadow-2xl" id="slide-1">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+                        <div>
+                            <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Flora Technology Qatar • Sales Strategy</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">90-Day Sales Plan: Target Overview</h2>
+                            <p class="text-slate-400 text-sm mt-1">Focused execution on recurring CCTV AMCs (Hotels, Schools, Clinics) & High-Value ELV Construction Projects.</p>
+                        </div>
+                        <div class="bg-teal-950/40 border border-teal-500/30 p-3.5 rounded-2xl flex items-center gap-3">
+                            <i class="fa-solid fa-chart-line text-2xl text-teal-400"></i>
+                            <div>
+                                <div class="text-xs text-slate-400 font-medium">90-Day Targeted Pipeline</div>
+                                <div class="text-xl font-black text-teal-300" id="s1-total-pipeline">QAR 0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Summary KPIs Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                            <div class="text-xs font-semibold text-slate-400">Total Account Outreach</div>
+                            <div class="text-2xl font-black text-white mt-1" id="s1-total-leads">0 Accounts</div>
+                            <div class="text-[11px] text-teal-400 mt-1 font-medium"><i class="fa-solid fa-arrow-up-right"></i> Target Target Accounts</div>
+                            <div class="absolute top-3 right-3 text-slate-800 text-3xl opacity-50"><i class="fa-solid fa-users-viewfinder"></i></div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                            <div class="text-xs font-semibold text-slate-400">Target AMC Contracts (ARR)</div>
+                            <div class="text-2xl font-black text-emerald-400 mt-1" id="s1-arr-value">QAR 0</div>
+                            <div class="text-[11px] text-slate-400 mt-1" id="s1-amc-count">0 Deals Converted</div>
+                            <div class="absolute top-3 right-3 text-slate-800 text-3xl opacity-50"><i class="fa-solid fa-arrows-rotate"></i></div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                            <div class="text-xs font-semibold text-slate-400">Turnkey Project Pipeline</div>
+                            <div class="text-2xl font-black text-cyan-400 mt-1" id="s1-project-value">QAR 0</div>
+                            <div class="text-[11px] text-slate-400 mt-1" id="s1-project-count">0 Warehouses & Construction</div>
+                            <div class="absolute top-3 right-3 text-slate-800 text-3xl opacity-50"><i class="fa-solid fa-building"></i></div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                            <div class="text-xs font-semibold text-slate-400">Avg Win Rate Expectation</div>
+                            <div class="text-2xl font-black text-amber-400 mt-1" id="s1-win-rate">0%</div>
+                            <div class="text-[11px] text-amber-400/80 mt-1 font-medium"><i class="fa-solid fa-shield-halved"></i> MoI-SSD Compliance Drive</div>
+                            <div class="absolute top-3 right-3 text-slate-800 text-3xl opacity-50"><i class="fa-solid fa-bullseye"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Segment Breakdown Chart + Core Pillars -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+                        <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between">
+                            <h3 class="text-sm font-bold text-slate-200 mb-3 flex items-center justify-between">
+                                <span>Pipeline Value Distribution by Target Segment</span>
+                                <span class="text-xs text-slate-400 font-normal">Interactive Chart</span>
+                            </h3>
+                            <div class="h-56 relative w-full flex items-center justify-center">
+                                <canvas id="chart-s1-pipeline"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-3">
+                            <h3 class="text-sm font-bold text-slate-200 mb-2">Dual-Pillar Sales Motion (Qatar Market)</h3>
+                            
+                            <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl space-y-1">
+                                <div class="flex items-center justify-between text-xs font-bold text-teal-400">
+                                    <span>PILLAR 1: Quick AMC Cash Flow</span>
+                                    <span class="bg-teal-950 text-teal-300 px-2 py-0.5 rounded border border-teal-800/60">0-45 Days</span>
+                                </div>
+                                <p class="text-xs text-slate-300">Hotels, Schools & Clinics facing annual MoI-SSD compliance audits. High renewal urgency, short decision cycles.</p>
+                            </div>
+
+                            <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl space-y-1">
+                                <div class="flex items-center justify-between text-xs font-bold text-cyan-400">
+                                    <span>PILLAR 2: High-Value ELV Turnkey</span>
+                                    <span class="bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded border border-cyan-800/60">45-90 Days</span>
+                                </div>
+                                <p class="text-xs text-slate-300">Logistics warehouses in Birkat Al Awamer & Construction pre-qualifications (AVL) for turnkey CCTV, Access Control, Structured Cabling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: Segment 1 - Hotels CCTV AMC -->
+                <div class="slide-card glass-panel rounded-3xl p-6 md:p-8 space-y-6 border border-slate-800 shadow-2xl hidden" id="slide-2">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Segment 1 • Hospitality Focus</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-1">Hotels: CCTV Maintenance (AMC) & Upgrades</h2>
+                            <p class="text-slate-400 text-sm mt-1">Targeting West Bay, Lusail, Pearl, and Doha City 4* & 5* Hotels under MoI-SSD directives.</p>
+                        </div>
+                        <div class="bg-amber-950/30 border border-amber-500/30 px-4 py-2 rounded-xl text-right">
+                            <span class="text-xs text-amber-300 font-semibold uppercase">Target Segment Revenue</span>
+                            <div class="text-xl font-bold text-amber-400" id="s2-target-rev">QAR 0</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Strategy & Execution Details -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl space-y-3">
+                                <h3 class="text-sm font-bold text-slate-200 border-b border-slate-800 pb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-hotel text-amber-400"></i> Qatar Market Pain Points & Flora Value Offer
+                                </h3>
+                                <ul class="space-y-2.5 text-xs text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i>
+                                        <span><strong>MoI-SSD Audit Urgency:</strong> Hotels risk severe non-compliance penalties without active MoI certified maintenance partner.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i>
+                                        <span><strong>Core Hook:</strong> "Free 15-Point CCTV Health & MoI Compliance Audit" offered directly to IT Directors & Chief Engineers.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-teal-400 mt-0.5"></i>
+                                        <span><strong>SLA Commitment:</strong> Guaranteed 2-4 hour emergency response time with certified resident technicians.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Key Hotel Target Zones -->
+                            <div class="grid grid-cols-3 gap-3 text-center">
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <div class="text-xs text-slate-400">West Bay Hub</div>
+                                    <div class="text-sm font-bold text-white mt-1">12 Target Hotels</div>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <div class="text-xs text-slate-400">Pearl & Lusail</div>
+                                    <div class="text-sm font-bold text-white mt-1">10 Target Hotels</div>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <div class="text-xs text-slate-400">Old Airport / Center</div>
+                                    <div class="text-sm font-bold text-white mt-1">13 Target Hotels</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Interactive Segment Calculator Box -->
+                        <div class="lg:col-span-5 bg-slate-900/90 border border-amber-500/30 p-5 rounded-2xl space-y-4">
+                            <h3 class="text-sm font-bold text-amber-300 flex items-center justify-between">
+                                <span><i class="fa-solid fa-sliders mr-1.5"></i> Hotel Segment Calculator</span>
+                                <span class="text-[10px] bg-amber-950 text-amber-400 px-2 py-0.5 rounded border border-amber-800">Editable</span>
+                            </h3>
+
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Target Hotel Accounts Contacted:</span>
+                                        <span class="font-bold text-white" id="inp-hotel-target-val">35</span>
+                                    </div>
+                                    <input type="range" id="inp-hotel-target" min="10" max="80" value="35" oninput="updateCalculations()" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Estimated Conversion Rate %:</span>
+                                        <span class="font-bold text-teal-400" id="inp-hotel-conv-val">20%</span>
+                                    </div>
+                                    <input type="range" id="inp-hotel-conv" min="5" max="50" value="20" oninput="updateCalculations()" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Avg Annual AMC Value (QAR):</span>
+                                        <span class="font-bold text-amber-300" id="inp-hotel-deal-val">QAR 28,000</span>
+                                    </div>
+                                    <input type="range" id="inp-hotel-deal" min="10000" max="60000" step="1000" value="28000" oninput="updateCalculations()" class="w-full">
+                                </div>
+                            </div>
+
+                            <!-- Live Calculation Results -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 pt-3">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-400">Expected Converted AMCs:</span>
+                                    <span class="font-bold text-emerald-400 text-sm" id="calc-hotel-deals">7 Deals</span>
+                                </div>
+                                <div class="flex justify-between text-xs border-t border-slate-800/80 pt-2">
+                                    <span class="text-slate-300 font-semibold">Segment ARR Generation:</span>
+                                    <span class="font-bold text-amber-400 text-sm" id="calc-hotel-rev">QAR 196,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: Segment 2 - Private Schools & Private Clinics AMC -->
+                <div class="slide-card glass-panel rounded-3xl p-6 md:p-8 space-y-6 border border-slate-800 shadow-2xl hidden" id="slide-3">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Segment 2 • Education & Healthcare</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-1">Private Schools & Clinics: CCTV & ELV Maintenance</h2>
+                            <p class="text-slate-400 text-sm mt-1">High-volume, recurring compliance AMCs across Al Waab, Mamoura, West Bay, & Wakra facilities.</p>
+                        </div>
+                        <div class="bg-teal-950/30 border border-teal-500/30 px-4 py-2 rounded-xl text-right">
+                            <span class="text-xs text-teal-300 font-semibold uppercase">Education & Health Revenue</span>
+                            <div class="text-xl font-bold text-teal-400" id="s3-target-rev">QAR 0</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Strategy -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl space-y-2">
+                                    <div class="flex items-center gap-2 text-sm font-bold text-emerald-400">
+                                        <i class="fa-solid fa-graduation-cap"></i> Private Schools Focus
+                                    </div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">
+                                        Focus on Ministry of Education safety mandates. Target 40 Schools (Al Waab, Abu Hamour, Wakra). Offer bundled CCTV + Public Address / Intercom maintenance.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl space-y-2">
+                                    <div class="flex items-center gap-2 text-sm font-bold text-cyan-400">
+                                        <i class="fa-solid fa-hospital-user"></i> Private Clinics Focus
+                                    </div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">
+                                        Focus on Polyclinics & Surgical centers needing MOPH & MoI compliance. Target 45 Polyclinics with quick turnaround maintenance SLAs for CCTV & Access Control.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-800 text-xs text-slate-300 space-y-2">
+                                <span class="font-bold text-white block">Key Decision Makers Contact List:</span>
+                                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400">
+                                    <div class="bg-slate-950 p-2 rounded"><i class="fa-solid fa-user-tie text-teal-400 mr-1"></i> School Operations Managers</div>
+                                    <div class="bg-slate-950 p-2 rounded"><i class="fa-solid fa-user-shield text-teal-400 mr-1"></i> Clinic Facility Directors</div>
+                                    <div class="bg-slate-950 p-2 rounded"><i class="fa-solid fa-cart-shopping text-teal-400 mr-1"></i> Corporate Procurement Heads</div>
+                                    <div class="bg-slate-950 p-2 rounded"><i class="fa-solid fa-file-signature text-teal-400 mr-1"></i> MoI Compliance Officers</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Inputs for Segment 2 -->
+                        <div class="lg:col-span-5 bg-slate-900/90 border border-teal-500/30 p-5 rounded-2xl space-y-4">
+                            <h3 class="text-sm font-bold text-teal-300 flex items-center justify-between">
+                                <span><i class="fa-solid fa-sliders mr-1.5"></i> Schools & Clinics Calculator</span>
+                                <span class="text-[10px] bg-teal-950 text-teal-400 px-2 py-0.5 rounded border border-teal-800">Editable</span>
+                            </h3>
+
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Target Schools Contacted:</span>
+                                        <span class="font-bold text-white" id="inp-schools-target-val">40</span>
+                                    </div>
+                                    <input type="range" id="inp-schools-target" min="10" max="80" value="40" oninput="updateCalculations()" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Target Clinics Contacted:</span>
+                                        <span class="font-bold text-white" id="inp-clinics-target-val">45</span>
+                                    </div>
+                                    <input type="range" id="inp-clinics-target" min="10" max="80" value="45" oninput="updateCalculations()" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Avg Combined AMC Value (QAR):</span>
+                                        <span class="font-bold text-teal-300" id="inp-sc-deal-val">QAR 18,000</span>
+                                    </div>
+                                    <input type="range" id="inp-sc-deal" min="8000" max="40000" step="1000" value="18000" oninput="updateCalculations()" class="w-full">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 pt-3">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-400">Total AMC Deals Projected:</span>
+                                    <span class="font-bold text-emerald-400 text-sm" id="calc-sc-deals">15 Deals</span>
+                                </div>
+                                <div class="flex justify-between text-xs border-t border-slate-800/80 pt-2">
+                                    <span class="text-slate-300 font-semibold">Combined Segment ARR:</span>
+                                    <span class="font-bold text-teal-300 text-sm" id="calc-sc-rev">QAR 270,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: Segment 3 - Industrial Area Warehouses -->
+                <div class="slide-card glass-panel rounded-3xl p-6 md:p-8 space-y-6 border border-slate-800 shadow-2xl hidden" id="slide-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest">Segment 3 • Logistics & Industrial Hubs</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-1">Industrial Area & Logistics Warehouses</h2>
+                            <p class="text-slate-400 text-sm mt-1">Targeting Birkat Al Awamer, Ras Bufontas, & Industrial Area (Street 1-52) Logistics Hubs.</p>
+                        </div>
+                        <div class="bg-cyan-950/30 border border-cyan-500/30 px-4 py-2 rounded-xl text-right">
+                            <span class="text-xs text-cyan-300 font-semibold uppercase">Industrial Segment Pipeline</span>
+                            <div class="text-xl font-bold text-cyan-400" id="s4-target-rev">QAR 0</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl space-y-3">
+                                <h3 class="text-sm font-bold text-slate-200 border-b border-slate-800 pb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-warehouse text-cyan-400"></i> Turnkey Security Solution Scope
+                                </h3>
+                                <div class="grid grid-cols-2 gap-3 text-xs">
+                                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                        <span class="font-bold text-white block mb-1">Perimeter Intrusion (PIDS)</span>
+                                        <p class="text-slate-400 text-[11px]">IR Beams & Fiber-optic fence sensors linked to CCTV alert systems.</p>
+                                    </div>
+                                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                        <span class="font-bold text-white block mb-1">Gate Barriers & ANPR</span>
+                                        <p class="text-slate-400 text-[11px]">Automated License Plate Recognition for heavy vehicle logistics tracking.</p>
+                                    </div>
+                                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                        <span class="font-bold text-white block mb-1">MoI-SSD High Bay IP CCTV</span>
+                                        <p class="text-slate-400 text-[11px]">Long-range PTZ cameras & 90-day video storage compliant servers.</p>
+                                    </div>
+                                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                        <span class="font-bold text-white block mb-1">Structured Cabling / Fiber</span>
+                                        <p class="text-slate-400 text-[11px]">Industrial network switches, server racks, and fiber backbones.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Inputs for Segment 3 -->
+                        <div class="lg:col-span-5 bg-slate-900/90 border border-cyan-500/30 p-5 rounded-2xl space-y-4">
+                            <h3 class="text-sm font-bold text-cyan-300 flex items-center justify-between">
+                                <span><i class="fa-solid fa-sliders mr-1.5"></i> Industrial Segment Calculator</span>
+                                <span class="text-[10px] bg-cyan-950 text-cyan-400 px-2 py-0.5 rounded border border-cyan-800">Editable</span>
+                            </h3>
+
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Target Warehouses/Hubs Pitched:</span>
+                                        <span class="font-bold text-white" id="inp-wh-target-val">30</span>
+                                    </div>
+                                    <input type="range" id="inp-wh-target" min="10" max="60" value="30" oninput="updateCalculations()" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Win Rate %:</span>
+                                        <span class="font-bold text-cyan-400" id="inp-wh-conv-val">15%</span>
+                                    </div>
+                                    <input type="range" id="inp-wh-conv" min="5" max="40" value="15" oninput="updateCalculations()" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Avg Turnkey Project Value (QAR):</span>
+                                        <span class="font-bold text-cyan-300" id="inp-wh-deal-val">QAR 75,000</span>
+                                    </div>
+                                    <input type="range" id="inp-wh-deal" min="30000" max="250000" step="5000" value="75000" oninput="updateCalculations()" class="w-full">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 pt-3">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-400">Projects Converted:</span>
+                                    <span class="font-bold text-emerald-400 text-sm" id="calc-wh-deals">4 Projects</span>
+                                </div>
+                                <div class="flex justify-between text-xs border-t border-slate-800/80 pt-2">
+                                    <span class="text-slate-300 font-semibold">Segment Project Revenue:</span>
+                                    <span class="font-bold text-cyan-300 text-sm" id="calc-wh-rev">QAR 300,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: Segment 4 - Construction Companies & New Projects -->
+                <div class="slide-card glass-panel rounded-3xl p-6 md:p-8 space-y-6 border border-slate-800 shadow-2xl hidden" id="slide-5">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-purple-400 uppercase tracking-widest">Segment 4 • Construction & Contracting</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-1">Construction Partnerships & Approved Vendor List (AVL)</h2>
+                            <p class="text-slate-400 text-sm mt-1">Pre-qualification drive with Tier-1 & Tier-2 Main Contractors for upcoming sub-contracts.</p>
+                        </div>
+                        <div class="bg-purple-950/30 border border-purple-500/30 px-4 py-2 rounded-xl text-right">
+                            <span class="text-xs text-purple-300 font-semibold uppercase">Contractor Tender Pipeline</span>
+                            <div class="text-xl font-bold text-purple-400" id="s5-target-rev">QAR 0</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl space-y-3">
+                                <h3 class="text-sm font-bold text-slate-200 flex items-center justify-between">
+                                    <span>Top Target Construction Contractors (Qatar)</span>
+                                    <span class="text-xs text-teal-400 font-normal">AVL Pre-qualification</span>
+                                </h3>
+                                <div class="grid grid-cols-3 gap-2 text-[11px] text-center font-semibold text-slate-300">
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">UCC Holding</div>
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">HBK Contracting</div>
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">Midmac Contracting</div>
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">Al Jaber Trading</div>
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">Redco International</div>
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">Galfar Al Misnad</div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-purple-950/20 border border-purple-800/40 rounded-2xl space-y-1 text-xs">
+                                <span class="font-bold text-purple-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-handshake"></i> MEP Consultant Early Specification Inclusion
+                                </span>
+                                <p class="text-slate-300">Target MEP consultants (KEO, Dar Al-Handasah, EHAF) to write Flora Technology's ELV specs into early-stage tender documents before public bidding.</p>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Inputs for Segment 4 -->
+                        <div class="lg:col-span-5 bg-slate-900/90 border border-purple-500/30 p-5 rounded-2xl space-y-4">
+                            <h3 class="text-sm font-bold text-purple-300 flex items-center justify-between">
+                                <span><i class="fa-solid fa-sliders mr-1.5"></i> Construction Pipeline Calculator</span>
+                                <span class="text-[10px] bg-purple-950 text-purple-400 px-2 py-0.5 rounded border border-purple-800">Editable</span>
+                            </h3>
+
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Contractor Pre-qualifications Submitted:</span>
+                                        <span class="font-bold text-white" id="inp-const-target-val">20</span>
+                                    </div>
+                                    <input type="range" id="inp-const-target" min="5" max="40" value="20" oninput="updateCalculations()" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Estimated Win Rate %:</span>
+                                        <span class="font-bold text-purple-400" id="inp-const-conv-val">10%</span>
+                                    </div>
+                                    <input type="range" id="inp-const-conv" min="5" max="30" value="10" oninput="updateCalculations()" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-300 mb-1">
+                                        <span>Avg ELV Sub-contract Package (QAR):</span>
+                                        <span class="font-bold text-purple-300" id="inp-const-deal-val">QAR 350,000</span>
+                                    </div>
+                                    <input type="range" id="inp-const-deal" min="100000" max="1200000" step="25000" value="350000" oninput="updateCalculations()" class="w-full">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 pt-3">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-400">Awarded ELV Contracts:</span>
+                                    <span class="font-bold text-emerald-400 text-sm" id="calc-const-deals">2 Tenders</span>
+                                </div>
+                                <div class="flex justify-between text-xs border-t border-slate-800/80 pt-2">
+                                    <span class="text-slate-300 font-semibold">Tender Pipeline Revenue:</span>
+                                    <span class="font-bold text-purple-300 text-sm" id="calc-const-rev">QAR 700,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: 90-Day Execution Timeline & Activity Targets -->
+                <div class="slide-card glass-panel rounded-3xl p-6 md:p-8 space-y-6 border border-slate-800 shadow-2xl hidden" id="slide-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Execution Roadmap • Action Plan</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-1">90-Day Step-by-Step Execution Schedule</h2>
+                            <p class="text-slate-400 text-sm mt-1">Structured monthly operational milestones to guarantee sales pipeline velocity.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Month 1 -->
+                        <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl space-y-3 relative">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-teal-400 uppercase tracking-wider">MONTH 1 (Days 1–30)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Database & Audit Outreach</h3>
+                            <ul class="space-y-2 text-xs text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-teal-400 mt-0.5"></i>
+                                    <span>Build verified database of 120+ Security & IT Heads in Qatar.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-teal-400 mt-0.5"></i>
+                                    <span>Launch "Free MoI-SSD Audit" campaign to 35 Hotels & 40 Schools.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-teal-400 mt-0.5"></i>
+                                    <span>Submit Flora Technology company profiles & AVL to top 10 Main Contractors.</span>
+                                </li>
+                            </ul>
+                            <div class="pt-2 border-t border-slate-800 text-[11px] font-semibold text-slate-400">
+                                Milestone Target: 15 On-site CCTV Audits Conducted
+                            </div>
+                        </div>
+
+                        <!-- Month 2 -->
+                        <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl space-y-3 relative">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-cyan-400 uppercase tracking-wider">MONTH 2 (Days 31–60)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Proposal Submissions & Audits</h3>
+                            <ul class="space-y-2 text-xs text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-cyan-400 mt-0.5"></i>
+                                    <span>Submit customized AMC proposals following site audit reports.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-cyan-400 mt-0.5"></i>
+                                    <span>Initiate walk-in pitches across Birkat Al Awamer warehouse hubs.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-cyan-400 mt-0.5"></i>
+                                    <span>Present ELV sub-contract proposals to active project contractors.</span>
+                                </li>
+                            </ul>
+                            <div class="pt-2 border-t border-slate-800 text-[11px] font-semibold text-slate-400">
+                                Milestone Target: QAR 600K+ Active Submitted Bids
+                            </div>
+                        </div>
+
+                        <!-- Month 3 -->
+                        <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl space-y-3 relative">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-emerald-400 uppercase tracking-wider">MONTH 3 (Days 61–90)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Contract Closures & Expansion</h3>
+                            <ul class="space-y-2 text-xs text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-emerald-400 mt-0.5"></i>
+                                    <span>Finalize & sign initial 10-15 Hotel & School AMC maintenance agreements.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-emerald-400 mt-0.5"></i>
+                                    <span>Cross-sell Access Control & Intercom upgrades to signed AMC clients.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-angle-right text-emerald-400 mt-0.5"></i>
+                                    <span>Review 90-day progress against targets with Flora management.</span>
+                                </li>
+                            </ul>
+                            <div class="pt-2 border-t border-slate-800 text-[11px] font-semibold text-emerald-400 font-bold">
+                                Milestone Target: Achieve 100%+ of Target Revenue
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7: Live Progress Tracker & Editable Actuals -->
+                <div class="slide-card glass-panel rounded-3xl p-6 md:p-8 space-y-6 border border-slate-800 shadow-2xl hidden" id="slide-7">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+                        <div>
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Interactive Progress Tracker</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-1">Live Sales Progress vs Plan</h2>
+                            <p class="text-slate-400 text-sm mt-1">Update your actual closed deals below to dynamically see your target attainment live during your meeting.</p>
+                        </div>
+                        <div class="bg-amber-950/40 border border-amber-500/40 px-4 py-2 rounded-xl text-right">
+                            <span class="text-xs text-amber-300 font-semibold uppercase">Overall Attainment</span>
+                            <div class="text-2xl font-black text-amber-400" id="s7-attainment-pct">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Editable Actual Progress Table -->
+                        <div class="lg:col-span-8 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-300">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-400 font-semibold uppercase">
+                                        <th class="p-2.5">Target Segment</th>
+                                        <th class="p-2.5">Target Value</th>
+                                        <th class="p-2.5">Actual Won Deals</th>
+                                        <th class="p-2.5">Actual Value (QAR)</th>
+                                        <th class="p-2.5">Attainment</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/60 font-medium">
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-amber-400">Hotels (CCTV AMC)</td>
+                                        <td class="p-2.5 text-slate-300" id="t-hotel-target">QAR 0</td>
+                                        <td class="p-2.5"><input type="number" id="act-hotel-deals" value="2" min="0" onchange="updateCalculations()" class="w-16 bg-slate-950 border border-slate-700 p-1 rounded text-center text-white"></td>
+                                        <td class="p-2.5 font-bold text-white" id="act-hotel-val">QAR 0</td>
+                                        <td class="p-2.5"><span id="pct-hotel" class="px-2 py-0.5 rounded font-bold text-[11px] bg-slate-800">0%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-teal-400">Schools & Clinics</td>
+                                        <td class="p-2.5 text-slate-300" id="t-sc-target">QAR 0</td>
+                                        <td class="p-2.5"><input type="number" id="act-sc-deals" value="3" min="0" onchange="updateCalculations()" class="w-16 bg-slate-950 border border-slate-700 p-1 rounded text-center text-white"></td>
+                                        <td class="p-2.5 font-bold text-white" id="act-sc-val">QAR 0</td>
+                                        <td class="p-2.5"><span id="pct-sc" class="px-2 py-0.5 rounded font-bold text-[11px] bg-slate-800">0%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-cyan-400">Warehouses (ELV)</td>
+                                        <td class="p-2.5 text-slate-300" id="t-wh-target">QAR 0</td>
+                                        <td class="p-2.5"><input type="number" id="act-wh-deals" value="1" min="0" onchange="updateCalculations()" class="w-16 bg-slate-950 border border-slate-700 p-1 rounded text-center text-white"></td>
+                                        <td class="p-2.5 font-bold text-white" id="act-wh-val">QAR 0</td>
+                                        <td class="p-2.5"><span id="pct-wh" class="px-2 py-0.5 rounded font-bold text-[11px] bg-slate-800">0%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-purple-400">Construction Tenders</td>
+                                        <td class="p-2.5 text-slate-300" id="t-const-target">QAR 0</td>
+                                        <td class="p-2.5"><input type="number" id="act-const-deals" value="1" min="0" onchange="updateCalculations()" class="w-16 bg-slate-950 border border-slate-700 p-1 rounded text-center text-white"></td>
+                                        <td class="p-2.5 font-bold text-white" id="act-const-val">QAR 0</td>
+                                        <td class="p-2.5"><span id="pct-const" class="px-2 py-0.5 rounded font-bold text-[11px] bg-slate-800">0%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Visual Target vs Actual Chart -->
+                        <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl flex flex-col justify-between">
+                            <h3 class="text-xs font-bold text-slate-300 mb-2">Target vs Actual Revenue Comparison</h3>
+                            <div class="h-48 relative w-full flex items-center justify-center">
+                                <canvas id="chart-s7-comparison"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Slide Navigation Footer Bar -->
+            <div class="flex items-center justify-between text-xs text-slate-400 px-2">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-keyboard text-slate-500"></i>
+                    <span>Use Left/Right Keyboard Arrows to switch slides</span>
+                </div>
+                <div>Flora Technology • Security Systems & ELV Division</div>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 2: MASTER INTERACTIVE CALCULATOR / DASHBOARD -->
+        <!-- ================================================================= -->
+        <div id="view-dashboard" class="hidden space-y-6">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-800 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-white">Master Sales Planning Dashboard</h2>
+                    <p class="text-sm text-slate-400 mt-1">Adjust target variables below to model custom 90-day revenue scenarios for Flora Technology Qatar.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+                        <span class="text-xs text-slate-400">Total Planned Revenue</span>
+                        <div class="text-2xl font-black text-teal-400 mt-1" id="d-total-rev">QAR 0</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+                        <span class="text-xs text-slate-400">AMC Recurring ARR</span>
+                        <div class="text-2xl font-black text-emerald-400 mt-1" id="d-arr-rev">QAR 0</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+                        <span class="text-xs text-slate-400">Project One-off Pipeline</span>
+                        <div class="text-2xl font-black text-cyan-400 mt-1" id="d-project-rev">QAR 0</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+                        <span class="text-xs text-slate-400">Total Deals Converted</span>
+                        <div class="text-2xl font-black text-amber-400 mt-1" id="d-total-deals">0 Deals</div>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Control Sliders Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-4">
+                        <h3 class="font-bold text-amber-400 text-sm border-b border-slate-800 pb-2"><i class="fa-solid fa-hotel mr-2"></i> Hotels CCTV AMC Parameters</h3>
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between"><span>Target Hotels:</span><span id="d-h-t" class="font-bold text-white">35</span></div>
+                                <input type="range" id="dash-h-t" min="10" max="80" value="35" oninput="syncInputs('dash-h-t','inp-hotel-target')" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between"><span>Win Rate %:</span><span id="d-h-c" class="font-bold text-teal-400">20%</span></div>
+                                <input type="range" id="dash-h-c" min="5" max="50" value="20" oninput="syncInputs('dash-h-c','inp-hotel-conv')" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-4">
+                        <h3 class="font-bold text-teal-400 text-sm border-b border-slate-800 pb-2"><i class="fa-solid fa-graduation-cap mr-2"></i> Schools & Clinics Parameters</h3>
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between"><span>Target Schools + Clinics:</span><span id="d-sc-t" class="font-bold text-white">85</span></div>
+                                <input type="range" id="dash-sc-t" min="20" max="150" value="85" oninput="syncInputs('dash-sc-t','inp-schools-target')" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between"><span>Avg AMC Value QAR:</span><span id="d-sc-v" class="font-bold text-teal-300">18,000</span></div>
+                                <input type="range" id="dash-sc-v" min="8000" max="40000" step="1000" value="18000" oninput="syncInputs('dash-sc-v','inp-sc-deal')" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 border-t border-slate-800 text-slate-500 py-3 text-center text-xs">
+        Flora Technology Qatar • Security Systems & ELV Account Management Interactive Plan
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // SLIDE STATE MANAGEMENT
+        let currentSlide = 1;
+        const totalSlides = 7;
+        const slideTitles = [
+            "Executive Overview & Targets",
+            "Hotels: CCTV Maintenance (AMC) & Upgrades",
+            "Private Schools & Clinics Maintenance",
+            "Industrial Area & Logistics Warehouses",
+            "Construction Partnerships & Contractor AVL",
+            "90-Day Execution Schedule & Milestones",
+            "Live Sales Progress vs Targets"
+        ];
+
+        // CHART INSTANCES
+        let chartS1 = null;
+        let chartS7 = null;
+
+        // INITIALIZE ON LOAD
+        window.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            updateCalculations();
+            
+            // Keyboard Nav
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            });
+        });
+
+        // VIEW SWITCHER
+        function switchView(view) {
+            const slidesView = document.getElementById('view-slides');
+            const dashView = document.getElementById('view-dashboard');
+            const btnSlides = document.getElementById('btn-mode-slides');
+            const btnDash = document.getElementById('btn-mode-dashboard');
+
+            if (view === 'slides') {
+                slidesView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+                btnSlides.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-teal-500 text-slate-950 shadow-md";
+                btnDash.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white";
+            } else {
+                slidesView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                btnDash.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-teal-500 text-slate-950 shadow-md";
+                btnSlides.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white";
+            }
+        }
+
+        // SLIDE NAV FUNCTIONS
+        function showSlide(index) {
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if (slide) slide.classList.add('hidden');
+            }
+            const activeSlide = document.getElementById(`slide-${index}`);
+            if (activeSlide) activeSlide.classList.remove('hidden');
+
+            // Update Header
+            document.getElementById('slide-number-badge').innerText = `Slide ${index} of ${totalSlides}`;
+            document.getElementById('slide-title-header').innerText = slideTitles[index - 1];
+
+            // Disable buttons if bounds
+            document.getElementById('btn-prev-slide').disabled = (index === 1);
+            document.getElementById('btn-next-slide').disabled = (index === totalSlides);
+
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) showSlide(currentSlide - 1);
+        }
+
+        // SYNC DASHBOARD & SLIDE INPUTS
+        function syncInputs(sourceId, targetId) {
+            const val = document.getElementById(sourceId).value;
+            document.getElementById(targetId).value = val;
+            updateCalculations();
+        }
+
+        // CORE DYNAMIC CALCULATION ENGINE
+        function updateCalculations() {
+            // Segment 1: Hotels
+            const hotelTarget = parseInt(document.getElementById('inp-hotel-target').value);
+            const hotelConv = parseInt(document.getElementById('inp-hotel-conv').value);
+            const hotelDeal = parseInt(document.getElementById('inp-hotel-deal').value);
+
+            document.getElementById('inp-hotel-target-val').innerText = hotelTarget;
+            document.getElementById('inp-hotel-conv-val').innerText = hotelConv + '%';
+            document.getElementById('inp-hotel-deal-val').innerText = 'QAR ' + hotelDeal.toLocaleString();
+
+            const hotelDealsCount = Math.round(hotelTarget * (hotelConv / 100));
+            const hotelRev = hotelDealsCount * hotelDeal;
+
+            document.getElementById('calc-hotel-deals').innerText = hotelDealsCount + ' Deals';
+            document.getElementById('calc-hotel-rev').innerText = 'QAR ' + hotelRev.toLocaleString();
+            document.getElementById('s2-target-rev').innerText = 'QAR ' + hotelRev.toLocaleString();
+
+            // Segment 2: Schools & Clinics
+            const schoolsTarget = parseInt(document.getElementById('inp-schools-target').value);
+            const clinicsTarget = parseInt(document.getElementById('inp-clinics-target').value);
+            const scDeal = parseInt(document.getElementById('inp-sc-deal').value);
+
+            document.getElementById('inp-schools-target-val').innerText = schoolsTarget;
+            document.getElementById('inp-clinics-target-val').innerText = clinicsTarget;
+            document.getElementById('inp-sc-deal-val').innerText = 'QAR ' + scDeal.toLocaleString();
+
+            const scDealsCount = Math.round((schoolsTarget + clinicsTarget) * 0.18);
+            const scRev = scDealsCount * scDeal;
+
+            document.getElementById('calc-sc-deals').innerText = scDealsCount + ' Deals';
+            document.getElementById('calc-sc-rev').innerText = 'QAR ' + scRev.toLocaleString();
+            document.getElementById('s3-target-rev').innerText = 'QAR ' + scRev.toLocaleString();
+
+            // Segment 3: Warehouses
+            const whTarget = parseInt(document.getElementById('inp-wh-target').value);
+            const whConv = parseInt(document.getElementById('inp-wh-conv').value);
+            const whDeal = parseInt(document.getElementById('inp-wh-deal').value);
+
+            document.getElementById('inp-wh-target-val').innerText = whTarget;
+            document.getElementById('inp-wh-conv-val').innerText = whConv + '%';
+            document.getElementById('inp-wh-deal-val').innerText = 'QAR ' + whDeal.toLocaleString();
+
+            const whDealsCount = Math.round(whTarget * (whConv / 100));
+            const whRev = whDealsCount * whDeal;
+
+            document.getElementById('calc-wh-deals').innerText = whDealsCount + ' Projects';
+            document.getElementById('calc-wh-rev').innerText = 'QAR ' + whRev.toLocaleString();
+            document.getElementById('s4-target-rev').innerText = 'QAR ' + whRev.toLocaleString();
+
+            // Segment 4: Construction
+            const constTarget = parseInt(document.getElementById('inp-const-target').value);
+            const constConv = parseInt(document.getElementById('inp-const-conv').value);
+            const constDeal = parseInt(document.getElementById('inp-const-deal').value);
+
+            document.getElementById('inp-const-target-val').innerText = constTarget;
+            document.getElementById('inp-const-conv-val').innerText = constConv + '%';
+            document.getElementById('inp-const-deal-val').innerText = 'QAR ' + constDeal.toLocaleString();
+
+            const constDealsCount = Math.round(constTarget * (constConv / 100));
+            const constRev = constDealsCount * constDeal;
+
+            document.getElementById('calc-const-deals').innerText = constDealsCount + ' Tenders';
+            document.getElementById('calc-const-rev').innerText = 'QAR ' + constRev.toLocaleString();
+            document.getElementById('s5-target-rev').innerText = 'QAR ' + constRev.toLocaleString();
+
+            // TOTALS
+            const totalLeads = hotelTarget + schoolsTarget + clinicsTarget + whTarget + constTarget;
+            const arrRev = hotelRev + scRev;
+            const projectRev = whRev + constRev;
+            const totalPipeline = arrRev + projectRev;
+            const totalDeals = hotelDealsCount + scDealsCount + whDealsCount + constDealsCount;
+            const avgWinRate = Math.round((totalDeals / totalLeads) * 100);
+
+            // Update Slide 1 Overview KPIs
+            document.getElementById('s1-total-pipeline').innerText = 'QAR ' + totalPipeline.toLocaleString();
+            document.getElementById('s1-total-leads').innerText = totalLeads + ' Accounts';
+            document.getElementById('s1-arr-value').innerText = 'QAR ' + arrRev.toLocaleString();
+            document.getElementById('s1-amc-count').innerText = (hotelDealsCount + scDealsCount) + ' Converted AMCs';
+            document.getElementById('s1-project-value').innerText = 'QAR ' + projectRev.toLocaleString();
+            document.getElementById('s1-project-count').innerText = (whDealsCount + constDealsCount) + ' ELV Projects';
+            document.getElementById('s1-win-rate').innerText = avgWinRate + '%';
+
+            // Update Master Dashboard
+            document.getElementById('d-total-rev').innerText = 'QAR ' + totalPipeline.toLocaleString();
+            document.getElementById('d-arr-rev').innerText = 'QAR ' + arrRev.toLocaleString();
+            document.getElementById('d-project-rev').innerText = 'QAR ' + projectRev.toLocaleString();
+            document.getElementById('d-total-deals').innerText = totalDeals + ' Deals';
+
+            // SLIDE 7: Actual Attainment Logic
+            document.getElementById('t-hotel-target').innerText = 'QAR ' + hotelRev.toLocaleString();
+            document.getElementById('t-sc-target').innerText = 'QAR ' + scRev.toLocaleString();
+            document.getElementById('t-wh-target').innerText = 'QAR ' + whRev.toLocaleString();
+            document.getElementById('t-const-target').innerText = 'QAR ' + constRev.toLocaleString();
+
+            const actHotelDeals = parseInt(document.getElementById('act-hotel-deals').value) || 0;
+            const actScDeals = parseInt(document.getElementById('act-sc-deals').value) || 0;
+            const actWhDeals = parseInt(document.getElementById('act-wh-deals').value) || 0;
+            const actConstDeals = parseInt(document.getElementById('act-const-deals').value) || 0;
+
+            const actHotelVal = actHotelDeals * hotelDeal;
+            const actScVal = actScDeals * scDeal;
+            const actWhVal = actWhDeals * whDeal;
+            const actConstVal = actConstDeals * constDeal;
+
+            document.getElementById('act-hotel-val').innerText = 'QAR ' + actHotelVal.toLocaleString();
+            document.getElementById('act-sc-val').innerText = 'QAR ' + actScVal.toLocaleString();
+            document.getElementById('act-wh-val').innerText = 'QAR ' + actWhVal.toLocaleString();
+            document.getElementById('act-const-val').innerText = 'QAR ' + actConstVal.toLocaleString();
+
+            const pctHotel = hotelRev ? Math.round((actHotelVal / hotelRev) * 100) : 0;
+            const pctSc = scRev ? Math.round((actScVal / scRev) * 100) : 0;
+            const pctWh = whRev ? Math.round((actWhVal / whRev) * 100) : 0;
+            const pctConst = constRev ? Math.round((actConstVal / constRev) * 100) : 0;
+
+            document.getElementById('pct-hotel').innerText = pctHotel + '%';
+            document.getElementById('pct-sc').innerText = pctSc + '%';
+            document.getElementById('pct-wh').innerText = pctWh + '%';
+            document.getElementById('pct-const').innerText = pctConst + '%';
+
+            const totalActualVal = actHotelVal + actScVal + actWhVal + actConstVal;
+            const overallAttainment = totalPipeline ? Math.round((totalActualVal / totalPipeline) * 100) : 0;
+            document.getElementById('s7-attainment-pct').innerText = overallAttainment + '%';
+
+            // UPDATE CHARTS
+            updateCharts(hotelRev, scRev, whRev, constRev, totalPipeline, totalActualVal);
+        }
+
+        // CHART.JS INITIALIZATION & UPDATES
+        function initCharts() {
+            const ctx1 = document.getElementById('chart-s1-pipeline').getContext('2d');
+            chartS1 = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Hotels AMC', 'Schools & Clinics', 'Warehouses ELV', 'Construction Tenders'],
+                    datasets: [{
+                        label: 'Target Pipeline Value (QAR)',
+                        data: [0, 0, 0, 0],
+                        backgroundColor: ['#f59e0b', '#00adb5', '#06b6d4', '#a855f7'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+                        x: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('chart-s7-comparison').getContext('2d');
+            chartS7 = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Actual Achieved', 'Remaining Target'],
+                    datasets: [{
+                        data: [0, 100],
+                        backgroundColor: ['#10b981', '#334155'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#cbd5e1' } } }
+                }
+            });
+        }
+
+        function updateCharts(hRev, scRev, whRev, constRev, totalTarget, totalActual) {
+            if (chartS1) {
+                chartS1.data.datasets[0].data = [hRev, scRev, whRev, constRev];
+                chartS1.update();
+            }
+
+            if (chartS7) {
+                const remaining = Math.max(0, totalTarget - totalActual);
+                chartS7.data.datasets[0].data = [totalActual, remaining];
+                chartS7.update();
+            }
+        }
+
+        // RESET FUNCTION
+        function resetToDefaults() {
+            document.getElementById('inp-hotel-target').value = 35;
+            document.getElementById('inp-hotel-conv').value = 20;
+            document.getElementById('inp-hotel-deal').value = 28000;
+
+            document.getElementById('inp-schools-target').value = 40;
+            document.getElementById('inp-clinics-target').value = 45;
+            document.getElementById('inp-sc-deal').value = 18000;
+
+            document.getElementById('inp-wh-target').value = 30;
+            document.getElementById('inp-wh-conv').value = 15;
+            document.getElementById('inp-wh-deal').value = 75000;
+
+            document.getElementById('inp-const-target').value = 20;
+            document.getElementById('inp-const-conv').value = 10;
+            document.getElementById('inp-const-deal').value = 350000;
+
+            document.getElementById('act-hotel-deals').value = 2;
+            document.getElementById('act-sc-deals').value = 3;
+            document.getElementById('act-wh-deals').value = 1;
+            document.getElementById('act-const-deals').value = 1;
+
+            updateCalculations();
+        }
+    </script>
+</body>
+</html>
+```eof
+
+Your new interactive 90-Day Sales Plan Web Application is ready!
+
+### Key Interactive Features Built-In:
+1. **Live Target Calculators:** Adjust lead numbers, conversion percentages, or contract values per segment during your manager discussion. All totals and charts recalculate instantly.
+2. **Actuals & Progress Tracking (Slide 7):** Enter your closed deals to track live target attainment % vs your plan.
+3. **Dual Mode View:** Toggle between a slide deck layout for presentation mode and a master planning dashboard.
+4. **Local Qatari Market Nuances:** Built around MoI-SSD security compliance, standard QAR contract values, and key Qatar zones (West Bay, Birkat Al Awamer, Lusail, and top Qatari construction contractors).
+    <html>
+
+</html>
